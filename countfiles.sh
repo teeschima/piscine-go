@@ -1,2 +1,2 @@
 #1.bin/bash
-find . -type f -o -type d | wc -
+find . -type f -o -type d | wc -l
