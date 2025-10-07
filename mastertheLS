@@ -1,1 +1,1 @@
-echo "ls -t -F --hide\".*\" | tr '/n' ',' | sed 's/,$//'" > mastertheLS
+ls -t -F --hide=".*" | tr '\n' ',' | sed 's/,$//'
