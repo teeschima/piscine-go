@@ -1,11 +1,14 @@
-package main
+package piscine
 
 import "fmt"
 
-func main() {
-	num := 42
-	fmt.Println("Before:", num) // Output: Before: 42
+// PointOne takes a pointer to an int and sets its value to 1
+func PointOne(n *int) {
+	*n = 1
+}
 
-	PointOne(&num)
-	fmt.Println("After:", num) // Output: After: 1
+func main() {
+	n := 0
+	PointOne(&n)
+	fmt.Println(n)
 }
