@@ -14,8 +14,10 @@ func PrintNbr(n int) {
 		z01.PrintRune('-')
 		n = -n
 	}
+
 	if n >= 10 {
 		PrintNbr(n / 10)
 	}
+
 	z01.PrintRune(rune(n%10 + '0'))
 }
