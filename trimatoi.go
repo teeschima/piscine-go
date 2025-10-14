@@ -19,4 +19,14 @@ func TrimAtoi(s string) int {
 			}
 		}
 
-		if r >
+		if r >= '0' && r <= '9' {
+			numStarted = true
+			num = num*10 + int(r-'0')
+		} else if numStarted {
+			// Stop parsing after digits ended
+			break
+		}
+	}
+
+	return sign * num
+}
