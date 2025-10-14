@@ -2,30 +2,35 @@ package piscine
 
 func TrimAtoi(s string) int {
 	sign := 1
-	numStarted := false
 	num := 0
+	foundDigit := false
+	signProcessed := false
 
 	for _, r := range s {
-		if !numStarted {
+		// If sign not processed and no digits found yet, check for sign
+		if !signProcessed && !foundDigit {
 			if r == '-' {
 				sign = -1
-				numStarted = true
+				signProcessed = true
 				continue
-			}
-			if r == '+' {
-				// + sign, just start number
-				numStarted = true
+			} else if r == '+' {
+				signProcessed = true
 				continue
 			}
 		}
 
+		// Process digits
 		if r >= '0' && r <= '9' {
-			numStarted = true
+			foundDigit = true
 			num = num*10 + int(r-'0')
-		} else if numStarted {
-			// Stop parsing after digits ended
+		} else if foundDigit {
+			// Stop parsing after digits end
 			break
 		}
+	}
+
+	if !foundDigit {
+		return 0
 	}
 
 	return sign * num
