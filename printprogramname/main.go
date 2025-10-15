@@ -7,9 +7,15 @@ import (
 )
 
 func main() {
-	name := os.Args[0]
-	for _, r := range name {
-		z01.PrintRune(r)
+	// Get the program name from os.Args[0]
+	programName := os.Args[0]
+
+	// Extract only the executable name without any path
+	// Find last '/' and slice after it
+	lastSlash := -1
+	for i, r := range programName {
+		if r == '/' {
+			lastSlash = i
+		}
 	}
-	z01.PrintRune('\n')
-}
+	if lastSlash
