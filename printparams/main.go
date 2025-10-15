@@ -1,18 +1,17 @@
-package printparams
 package main
 
 import (
-    "github.com/01-edu/z01"
-    "os"
+	"os"
+
+	"github.com/01-edu/z01"
 )
 
 func main() {
-    args := os.Args[1:] // skip the program name
-
-    for _, arg := range args {
-        for _, r := range arg {
-            z01.PrintRune(r) // print each rune of the argument
-        }
-        z01.PrintRune('\n') // print newline after each argument
-    }
+	for i := 1; i < len(os.Args); i++ {
+		arg := os.Args[i]
+		for _, r := range arg {
+			z01.PrintRune(r)
+		}
+		z01.PrintRune('\n')
+	}
 }
