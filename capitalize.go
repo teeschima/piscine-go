@@ -13,13 +13,11 @@ func Capitalize(s string) string {
 					runes[i] = runes[i] - 32
 				}
 			} else {
-
 				if runes[i] >= 'A' && runes[i] <= 'Z' {
 					runes[i] = runes[i] + 32
 				}
 			}
 		} else {
-
 			inWord = false
 		}
 	}
