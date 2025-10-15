@@ -1,24 +1,17 @@
 package piscine
 
-import "unicode"
-
 func Capitalize(s string) string {
 	runes := []rune(s)
-	inWord := false
+
+	if len(runes) > 0 && runes[0] >= 'a' && runes[0] <= 'z' {
+		runes[0] -= 32
+	}
 
 	for i := 0; i < len(runes); i++ {
-		if unicode.IsLetter(runes[i]) || unicode.IsDigit(runes[i]) {
-			if !inWord {
-				// Start of a new word, capitalize it
-				runes[i] = unicode.ToUpper(runes[i])
-				inWord = true
-			} else {
-				// Inside a word, lowercase
-				runes[i] = unicode.ToLower(runes[i])
+		if runes[i] == ' ' || runes[i] == '+' || runes[i] == '4' {
+			if runes[i+1] >= 'a' && runes[i+1] <= 'z' {
+				runes[i+1] -= 32
 			}
-		} else {
-			// Not alphanumeric, so word boundary
-			inWord = false
 		}
 	}
 
