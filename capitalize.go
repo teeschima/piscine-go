@@ -8,7 +8,7 @@ func Capitalize(s string) string {
 	}
 
 	for i := 0; i < len(runes); i++ {
-		if runes[i] == ' ' || runes[i] == '+' || runes[i] == '4' {
+		if runes[i] == ' ' || runes[i] == '+' {
 			if runes[i+1] >= 'a' && runes[i+1] <= 'z' {
 				runes[i+1] -= 32
 			}
