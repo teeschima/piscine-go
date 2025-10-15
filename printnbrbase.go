@@ -2,30 +2,6 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-func isValidBase(base string) bool {
-	if len(base) < 2 {
-		return false
-	}
-	seen := make(map[rune]bool)
-	for _, ch := range base {
-		if ch == '+' || ch == '-' {
-			return false
-		}
-		if seen[ch] {
-			return false
-		}
-		seen[ch] = true
-	}
-	return true
-}
-
-func printNbrBaseRec(nbr int, base string, baseLen int) {
-	if nbr >= baseLen {
-		printNbrBaseRec(nbr/baseLen, base, baseLen)
-	}
-	z01.PrintRune(rune(base[nbr%baseLen]))
-}
-
 func PrintNbrBase(nbr int, base string) {
 	if !isValidBase(base) {
 		z01.PrintRune('N')
@@ -33,19 +9,42 @@ func PrintNbrBase(nbr int, base string) {
 		return
 	}
 
-	baseLen := len(base)
-	if nbr < 0 {
+	baseLen := int64(len(base))
+	n := int64(nbr)
+
+	// Handle negative numbers safely
+	if n < 0 {
 		z01.PrintRune('-')
-		// To avoid overflow on MinInt, convert to positive carefully
-		if nbr == -nbr { // nbr == MinInt (overflow case)
-			// Use int64 for safe negation or handle differently
-			// but Go int negation of MinInt is tricky; let's use int64 for safety:
-			var nb int64 = int64(nbr)
-			nb = -nb
-			printNbrBaseRec(int(nb), base, baseLen)
-			return
-		}
-		nbr = -nbr
+		// Use this trick to avoid overflow on MinInt64
+		n = -n - 1
+		printInBase(n/int64(baseLen), base, baseLen)
+		z01.PrintRune(rune(base[(n%baseLen)+1]))
+		return
 	}
-	printNbrBaseRec(nbr, base, baseLen)
+
+	printInBase(n, base, baseLen)
+}
+
+func printInBase(n int64, base string, baseLen int64) {
+	if n >= baseLen {
+		printInBase(n/baseLen, base, baseLen)
+	}
+	z01.PrintRune(rune(base[n%baseLen]))
+}
+
+func isValidBase(base string) bool {
+	if len(base) < 2 {
+		return false
+	}
+	for i := 0; i < len(base); i++ {
+		if base[i] == '+' || base[i] == '-' {
+			return false
+		}
+		for j := i + 1; j < len(base); j++ {
+			if base[i] == base[j] {
+				return false
+			}
+		}
+	}
+	return true
 }
