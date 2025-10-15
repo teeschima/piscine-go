@@ -2,36 +2,25 @@ package main
 
 import (
 	"os"
-	"strconv"
-
-	"github.com/01-edu/z01"
 )
+
+// stringToInt converts a string to int without strconv
+// returns -1 if invalid
+func stringToInt(s string) int {
+	n := 0
+	if len(s) == 0 {
+		return -1
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return -1
+		}
+		n = n*10 + int(r-'0')
+	}
+	return n
+}
 
 func main() {
 	args := os.Args[1:]
-
-	upper := false
-	if len(args) > 0 && args[0] == "--upper" {
-		upper = true
-		args = args[1:]
-	}
-
-	for _, arg := range args {
-		n, err := strconv.Atoi(arg)
-		if err != nil || n < 1 || n > 26 {
-			// Print a space for invalid input or out of range
-			z01.PrintRune(' ')
-			continue
-		}
-
-		var r rune
-		if upper {
-			r = rune('A' + n - 1)
-		} else {
-			r = rune('a' + n - 1)
-		}
-
-		z01.PrintRune(r)
-	}
-	z01.PrintRune('\n')
+upper:
 }
