@@ -1,7 +1,5 @@
 package piscine
 
-import "github.com/01-edu/z01"
-
 func isValidBase(base string) bool {
 	if len(base) < 2 {
 		return false
@@ -20,32 +18,33 @@ func isValidBase(base string) bool {
 	return true
 }
 
-func recursivePrint(nbr int64, base string, baseLen int64) {
-	if nbr <= -baseLen || nbr >= baseLen {
-		recursivePrint(nbr/baseLen, base, baseLen)
+func indexInBase(c rune, base string) int {
+	for i, bc := range base {
+		if c == bc {
+			return i
+		}
 	}
-
-	remainder := nbr % baseLen
-	if remainder < 0 {
-		remainder = -remainder
-	}
-
-	z01.PrintRune(rune(base[remainder]))
+	return -1
 }
 
-func PrintNbrBase(nbr int, base string) {
+func AtoiBase(s string, base string) int {
 	if !isValidBase(base) {
-		z01.PrintRune('N')
-		z01.PrintRune('V')
-		return
+		return 0
 	}
 
-	longNbr := int64(nbr)
-	baseLen := int64(len(base))
+	baseLen := len(base)
+	result := 0
 
-	if longNbr < 0 {
-		z01.PrintRune('-')
+	for _, c := range s {
+		digit := indexInBase(c, base)
+		// According to the instructions, s contains only valid characters from base.
+		// So digit will never be -1. But safe to check anyway.
+		if digit == -1 {
+			return 0
+		}
+
+		result = result*baseLen + digit
 	}
 
-	recursivePrint(longNbr, base, baseLen)
+	return result
 }
