@@ -9,8 +9,8 @@ import (
 
 func main() {
 	args := os.Args[1:]
-	upper := false
 
+	upper := false
 	if len(args) > 0 && args[0] == "--upper" {
 		upper = true
 		args = args[1:]
@@ -19,15 +19,18 @@ func main() {
 	for _, arg := range args {
 		n, err := strconv.Atoi(arg)
 		if err != nil || n < 1 || n > 26 {
+			// Print a space for invalid input or out of range
 			z01.PrintRune(' ')
 			continue
 		}
-		r := rune('a' + n - 1)
+
+		var r rune
 		if upper {
-			if r >= 'a' && r <= 'z' {
-				r = r - 'a' + 'A'
-			}
+			r = rune('A' + n - 1)
+		} else {
+			r = rune('a' + n - 1)
 		}
+
 		z01.PrintRune(r)
 	}
 	z01.PrintRune('\n')
