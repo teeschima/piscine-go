@@ -1,10 +1,10 @@
 package main
 
-import "github.com/01-edu/z01"
+import (
+	"fmt"
+	"piscine"
+)
 
 func main() {
-	for b := 0; b <= 9; b++ {
-		z01.PrintRune(rune(b + '0'))
-	}
-	z01.PrintRune('\n')
+	fmt.Println(piscine.Capitalize("Hello! How are you? How+are+things+4you?"))
 }
