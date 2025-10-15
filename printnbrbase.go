@@ -2,40 +2,12 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-func PrintNbrBase(nbr int, base string) {
-	if !isValidBase(base) {
-		z01.PrintRune('N')
-		z01.PrintRune('V')
-		return
-	}
-
-	baseLen := int64(len(base))
-	n := int64(nbr)
-
-	// Handle negative numbers safely
-	if n < 0 {
-		z01.PrintRune('-')
-		// Use this trick to avoid overflow on MinInt64
-		n = -n - 1
-		printInBase(n/int64(baseLen), base, baseLen)
-		z01.PrintRune(rune(base[(n%baseLen)+1]))
-		return
-	}
-
-	printInBase(n, base, baseLen)
-}
-
-func printInBase(n int64, base string, baseLen int64) {
-	if n >= baseLen {
-		printInBase(n/baseLen, base, baseLen)
-	}
-	z01.PrintRune(rune(base[n%baseLen]))
-}
-
+// Check base validity
 func isValidBase(base string) bool {
 	if len(base) < 2 {
 		return false
 	}
+
 	for i := 0; i < len(base); i++ {
 		if base[i] == '+' || base[i] == '-' {
 			return false
@@ -47,4 +19,36 @@ func isValidBase(base string) bool {
 		}
 	}
 	return true
+}
+
+// Recursive print function using int64 to avoid overflow
+func printNbrBaseRecursive(nbr int64, base string, baseLen int64) {
+	if nbr >= baseLen {
+		printNbrBaseRecursive(nbr/baseLen, base, baseLen)
+	}
+	z01.PrintRune(rune(base[nbr%baseLen]))
+}
+
+func PrintNbrBase(nbr int, base string) {
+	if !isValidBase(base) {
+		z01.PrintRune('N')
+		z01.PrintRune('V')
+		return
+	}
+
+	baseLen := int64(len(base))
+
+	// Handle zero explicitly
+	if nbr == 0 {
+		z01.PrintRune(rune(base[0]))
+		return
+	}
+
+	n := int64(nbr)
+	if n < 0 {
+		z01.PrintRune('-')
+		n = -n // convert to positive safely using int64
+	}
+
+	printNbrBaseRecursive(n, base, baseLen)
 }
