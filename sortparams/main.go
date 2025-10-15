@@ -19,7 +19,6 @@ func swap(arr []string, i, j int) {
 }
 
 func less(a, b string) bool {
-	// Compare two strings in ASCII order
 	minLen := len(a)
 	if len(b) < minLen {
 		minLen = len(b)
@@ -35,18 +34,9 @@ func less(a, b string) bool {
 }
 
 func sortArgs(args []string) {
-	// Simple bubble sort for educational purposes
 	n := len(args)
 	for i := 0; i < n-1; i++ {
 		for j := 0; j < n-1-i; j++ {
 			if !less(args[j], args[j+1]) {
 				swap(args, j, j+1)
 			}
-		}
-	}
-}
-
-func main() {
-	args := os.Args[1:]
-	sortArgs(args)
-	f
