@@ -19,7 +19,6 @@ func main() {
 	for _, arg := range args {
 		n, err := strconv.Atoi(arg)
 		if err != nil || n < 1 || n > 26 {
-			// Invalid input or out of alphabet range: print space
 			z01.PrintRune(' ')
 			continue
 		}
@@ -32,4 +31,5 @@ func main() {
 		}
 		z01.PrintRune(r)
 	}
+	z01.PrintRune('\n')
 }
