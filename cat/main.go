@@ -42,7 +42,7 @@ func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
 		if err := printStdin(); err != nil {
-			_ = os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
+			_, _ = os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
 			os.Exit(1)
 		}
 		return
@@ -50,7 +50,7 @@ func main() {
 
 	for _, name := range args {
 		if err := printFile(name); err != nil {
-			_ = os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
+			_, _ = os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
 			os.Exit(1)
 		}
 	}
