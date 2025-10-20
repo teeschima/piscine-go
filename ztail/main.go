@@ -3,8 +3,22 @@ package main
 import (
 	"fmt"
 	"os"
-	"strconv"
 )
+
+func parsePositiveInt(s string) (int, error) {
+	var n int
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c < '0' || c > '9' {
+			return 0, fmt.Errorf("invalid number")
+		}
+		n = n*10 + int(c-'0')
+	}
+	if n <= 0 {
+		return 0, fmt.Errorf("number must be positive")
+	}
+	return n, nil
+}
 
 func printTail(filename string, count int) error {
 	f, err := os.Open(filename)
@@ -46,8 +60,8 @@ func main() {
 		os.Exit(1)
 	}
 
-	count, err := strconv.Atoi(args[1])
-	if err != nil || count <= 0 {
+	count, err := parsePositiveInt(args[1])
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "Invalid count value\n")
 		os.Exit(1)
 	}
