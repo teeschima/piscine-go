@@ -2,70 +2,76 @@ package main
 
 import (
 	"bufio"
+	"fmt"
 	"io"
 	"os"
-	"strings"
 
 	"github.com/01-edu/z01"
 )
 
-func printStr(s string) {
+func printRune(r rune) {
+	// print rune using z01.PrintRune
+	// but since you mention z01.PrintRune, I'll implement as:
+	z01.PrintRune(r)
+}
+
+func printString(s string) {
 	for _, r := range s {
-		z01.PrintRune(r)
+		printRune(r)
 	}
 }
 
-func printErr(prefix, filename string, err error) {
-	// err.Error() may be: "open filename: no such file or directory"
-	// We want to trim the repeated "open filename:" part from error string
-	errMsg := err.Error()
-
-	// Remove prefix "open <filename>: " from errMsg if present
-	removePrefix := "open " + filename + ": "
-	if strings.HasPrefix(errMsg, removePrefix) {
-		errMsg = strings.TrimPrefix(errMsg, removePrefix)
+func printFile(filename string) error {
+	f, err := os.Open(filename)
+	if err != nil {
+		return err
 	}
+	defer f.Close()
 
-	printStr(prefix)
-	printStr(filename)
-	printStr(": ")
-	printStr(errMsg)
-	printStr("\n")
+	reader := bufio.NewReader(f)
+	for {
+		r, _, err := reader.ReadRune()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		printRune(r)
+	}
+	return nil
 }
 
-func printFromReader(r io.Reader) error {
-	scanner := bufio.NewScanner(r)
-	for scanner.Scan() {
-		line := scanner.Text()
-		printStr(line)
-		printStr("\n")
+func printStdin() error {
+	reader := bufio.NewReader(os.Stdin)
+	for {
+		r, _, err := reader.ReadRune()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		printRune(r)
 	}
-	return scanner.Err()
+	return nil
 }
 
 func main() {
 	args := os.Args[1:]
-
 	if len(args) == 0 {
-		err := printFromReader(os.Stdin)
+		// read from stdin
+		err := printStdin()
 		if err != nil {
-			printErr("ERROR: ", "", err)
 			os.Exit(1)
 		}
 		return
 	}
 
 	for _, filename := range args {
-		file, err := os.Open(filename)
+		err := printFile(filename)
 		if err != nil {
-			printErr("ERROR: open ", filename, err)
-			os.Exit(1)
-		}
-
-		err = printFromReader(file)
-		file.Close()
-		if err != nil {
-			printErr("ERROR: reading ", filename, err)
+			fmt.Fprintf(os.Stderr, "ERROR: %v\n", err)
 			os.Exit(1)
 		}
 	}
