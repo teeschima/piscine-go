@@ -20,13 +20,7 @@ func parsePositiveInt(s string) (int, error) {
 	return n, nil
 }
 
-func printTail(filename string, count int) error {
-	f, err := os.Open(filename)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
+func printTailContent(f *os.File, count int) error {
 	fi, err := f.Stat()
 	if err != nil {
 		return err
@@ -68,20 +62,29 @@ func main() {
 
 	files := args[2:]
 	errorOccurred := false
+	printedFileCount := 0
 
-	for i, file := range files {
-		if len(files) > 1 {
-			if i > 0 {
-				fmt.Println()
-			}
-			fmt.Printf("==> %s <==\n", file)
+	for _, file := range files {
+		f, err := os.Open(file)
+		if err != nil {
+			fmt.Println(err.Error())
+			errorOccurred = true
+			continue
 		}
 
-		err := printTail(file, count)
+		if printedFileCount > 0 {
+			fmt.Println()
+		}
+		fmt.Printf("==> %s <==\n", file)
+
+		err = printTailContent(f, count)
+		f.Close()
 		if err != nil {
 			fmt.Println(err.Error())
 			errorOccurred = true
 		}
+
+		printedFileCount++
 	}
 
 	if errorOccurred {
