@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"os"
 
@@ -10,68 +9,48 @@ import (
 )
 
 func printRune(r rune) {
-	// print rune using z01.PrintRune
-	// but since you mention z01.PrintRune, I'll implement as:
 	z01.PrintRune(r)
 }
 
-func printString(s string) {
-	for _, r := range s {
+func printReader(rdr io.RuneReader) error {
+	for {
+		r, _, err := rdr.ReadRune()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
 		printRune(r)
 	}
 }
 
-func printFile(filename string) error {
-	f, err := os.Open(filename)
+func printFile(name string) error {
+	f, err := os.Open(name)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-
-	reader := bufio.NewReader(f)
-	for {
-		r, _, err := reader.ReadRune()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return err
-		}
-		printRune(r)
-	}
-	return nil
+	return printReader(bufio.NewReader(f))
 }
 
 func printStdin() error {
-	reader := bufio.NewReader(os.Stdin)
-	for {
-		r, _, err := reader.ReadRune()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return err
-		}
-		printRune(r)
-	}
-	return nil
+	return printReader(bufio.NewReader(os.Stdin))
 }
 
 func main() {
 	args := os.Args[1:]
 	if len(args) == 0 {
-		// read from stdin
-		err := printStdin()
-		if err != nil {
+		if err := printStdin(); err != nil {
+			_ = os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
 			os.Exit(1)
 		}
 		return
 	}
 
-	for _, filename := range args {
-		err := printFile(filename)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "ERROR: %v\n", err)
+	for _, name := range args {
+		if err := printFile(name); err != nil {
+			_ = os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
 			os.Exit(1)
 		}
 	}
