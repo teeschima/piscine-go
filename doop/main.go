@@ -12,8 +12,8 @@ func main() {
 		return
 	}
 
-	// Parse operands
 	aStr, op, bStr := os.Args[1], os.Args[2], os.Args[3]
+
 	a, err1 := strconv.ParseInt(aStr, 10, 64)
 	b, err2 := strconv.ParseInt(bStr, 10, 64)
 
@@ -21,39 +21,35 @@ func main() {
 		return
 	}
 
-	var result int64
 	switch op {
 	case "+":
 		if (b > 0 && a > math.MaxInt64-b) || (b < 0 && a < math.MinInt64-b) {
-			return
+			return // Overflow
 		}
-		result = a + b
+		fmt.Println(a + b)
 	case "-":
 		if (b < 0 && a > math.MaxInt64+b) || (b > 0 && a < math.MinInt64+b) {
-			return
+			return // Overflow
 		}
-		result = a - b
+		fmt.Println(a - b)
 	case "*":
-		if a != 0 && b != 0 && (a > math.MaxInt64/b || a < math.MinInt64/b) {
-			return
+		if a != 0 && (b > math.MaxInt64/a || b < math.MinInt64/a) {
+			return // Overflow
 		}
-		result = a * b
+		fmt.Println(a * b)
 	case "/":
 		if b == 0 {
 			fmt.Println("No division by 0")
 			return
 		}
-		result = a / b
+		fmt.Println(a / b)
 	case "%":
 		if b == 0 {
 			fmt.Println("No modulo by 0")
 			return
 		}
-		result = a % b
+		fmt.Println(a % b)
 	default:
-		// Invalid operator
-		return
+		return // Invalid operator
 	}
-
-	fmt.Println(result)
 }
