@@ -64,27 +64,24 @@ func main() {
 	errorOccurred := false
 	printedFileCount := 0
 
-	for i, file := range files {
+	for _, file := range files {
 		f, err := os.Open(file)
 		if err != nil {
-			fmt.Println(err.Error())
+			fmt.Fprintln(os.Stderr, err.Error())
 			errorOccurred = true
-			// print a blank line *only* if not last file
-			if i != len(files)-1 {
-				fmt.Println()
-			}
 			continue
 		}
 
 		if printedFileCount > 0 {
 			fmt.Println()
 		}
+
 		fmt.Printf("==> %s <==\n", file)
 
 		err = printTailContent(f, count)
 		f.Close()
 		if err != nil {
-			fmt.Println(err.Error())
+			fmt.Fprintln(os.Stderr, err.Error())
 			errorOccurred = true
 		}
 
