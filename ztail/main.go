@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 )
 
@@ -39,7 +40,7 @@ func printTailContent(f *os.File, count int) error {
 
 	buf := make([]byte, count)
 	n, err := f.Read(buf)
-	if err != nil && err.Error() != "EOF" {
+	if err != nil && err != io.EOF {
 		return err
 	}
 
@@ -63,16 +64,20 @@ func main() {
 	files := args[2:]
 	errorOccurred := false
 	printedFileCount := 0
+	prevWasError := false
 
 	for _, file := range files {
 		f, err := os.Open(file)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err.Error())
 			errorOccurred = true
+			prevWasError = true
 			continue
 		}
 
-		if printedFileCount > 0 {
+		if prevWasError && printedFileCount == 0 {
+			fmt.Println()
+		} else if printedFileCount > 0 {
 			fmt.Println()
 		}
 
@@ -86,6 +91,7 @@ func main() {
 		}
 
 		printedFileCount++
+		prevWasError = false
 	}
 
 	if errorOccurred {
