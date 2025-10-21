@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"os"
 )
 
@@ -40,7 +39,8 @@ func printTailContent(f *os.File, count int) error {
 
 	buf := make([]byte, count)
 	n, err := f.Read(buf)
-	if err != nil && err != io.EOF {
+	// Since we cannot import "io", compare error string to detect EOF
+	if err != nil && err.Error() != "EOF" {
 		return err
 	}
 
