@@ -45,7 +45,6 @@ func main() {
 			fmt.Println("No division by 0")
 			return
 		}
-		// special overflow case: MinInt64 / -1
 		if a == math.MinInt64 && b == -1 {
 			return
 		}
