@@ -1,7 +1,6 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	// Remove spaces for counting
 	count := 0
 	for _, r := range str {
 		if r != ' ' {
@@ -15,22 +14,24 @@ func LoafOfBread(str string) string {
 
 	result := ""
 	word := ""
-	skip := false
+	letterCount := 0
 
 	for _, r := range str {
 		if r == ' ' {
 			continue
 		}
-		if skip {
-			skip = false
-			continue
+		letterCount++
+		if letterCount%6 != 0 {
+			word += string(r)
 		}
-		word += string(r)
 		if len(word) == 5 {
 			result += word + " "
 			word = ""
-			skip = true
 		}
+	}
+
+	if len(word) > 0 {
+		result += word
 	}
 
 	if len(result) > 0 && result[len(result)-1] == ' ' {
