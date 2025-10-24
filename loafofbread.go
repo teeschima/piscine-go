@@ -30,8 +30,8 @@ func LoafOfBread(str string) string {
 		// Add the word with newline
 		result += word + "\n"
 
-		// Skip the next character if it exists
-		if i < len(filtered) {
+		// Skip the next character if it exists and we took a full 5 characters
+		if count == 5 && i < len(filtered) {
 			i++
 		}
 	}
