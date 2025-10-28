@@ -7,7 +7,7 @@ func IsSorted(f func(a1, a2 int) int, tab []int) bool {
 			sorted = false
 		}
 	}
-	if sorted == false {
+	if !sorted {
 		sorted = true
 		for i := 0; i < len(tab)-1; i++ {
 			if f(tab[i], tab[i+1]) < 0 {
