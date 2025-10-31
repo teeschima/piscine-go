@@ -1,0 +1,10 @@
+package piscine
+
+import (
+	"github.com/01-edu/z01"
+)
+
+func main () {
+	z01.PrintRUne('a')
+	z01.PrintRUne('/n')
+}
